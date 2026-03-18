@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ART&LIFE — Гривни & Постери</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <span class="nav-logo-wrap">
+      <img src="logo/logo.png" alt="AURA" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+      <span class="nav-logo-fallback">AU<span>RA</span></span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#products" data-filter="bracelet">Гривни</a></li>
+    <li><a href="index.html#products" data-filter="poster">Постери</a></li>
+    <li><a href="gallery.html">Галерия</a></li>
+    <li><a href="index.html#custom">Поръчка</a></li>
+    <li><a href="index.html#about">За нас</a></li>
+    <li><a href="index.html#contact">Контакти</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-menu-btn" id="navMenuBtn" onclick="toggleNavMenu()" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="cart.html" class="nav-cart" id="navCartBtn">
+      <span class="nav-cart-icon">✦</span>
+      <span class="nav-cart-label">Количка</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-2"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <h1 class="hero-title fu2">
+        Носи<br>
+        <span class="line2">изкуство</span><br>
+      </h1>
+      <p class="hero-desc fu3">
+        Ръчно изработени гривни и авторски постери с душа. 
+      </p>
+      <div class="hero-btns fu4">
+        <a href="#products" class="btn-mag">Пазарувай сега</a>
+        <a href="#about" class="btn-ghost">Нашата история</a>
+      </div>
+    </div>
+    <div class="hero-right fu3">
+      <div class="hero-image">
+        <img src="images/hero.png.jpg" alt="Колекция AURA — ръчно изработена гривна">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">РЪЧНО ИЗРАБОТЕНИ ГРИВНИ ОТ ЕСТЕСТВЕН КАМЪК .✦ ݁˖ ART&LIFE .✦ ݁˖ ИЗРАБОТКА НА ПОСТЕРИ</span>
+    <span class="marquee-item">РЪЧНО ИЗРАБОТЕНИ ГРИВНИ ОТ ЕСТЕСТВЕН КАМЪК .✦ ݁˖ ART&LIFE .✦ ݁˖ ИЗРАБОТКА НА ПОСТЕРИ</span>
+    <span class="marquee-item">РЪЧНО ИЗРАБОТЕНИ ГРИВНИ ОТ ЕСТЕСТВЕН КАМЪК .✦ ݁˖ ART&LIFE .✦ ݁˖ ИЗРАБОТКА НА ПОСТЕРИ</span>
+    <span class="marquee-item">РЪЧНО ИЗРАБОТЕНИ ГРИВНИ ОТ ЕСТЕСТВЕН КАМЪК .✦ ݁˖ ART&LIFE .✦ ݁˖ ИЗРАБОТКА НА ПОСТЕРИ</span>
+    <span class="marquee-item">РЪЧНО ИЗРАБОТЕНИ ГРИВНИ ОТ ЕСТЕСТВЕН КАМЪК .✦ ݁˖ ART&LIFE .✦ ݁˖ ИЗРАБОТКА НА ПОСТЕРИ</span>
+    <span class="marquee-item">РЪЧНО ИЗРАБОТЕНИ ГРИВНИ ОТ ЕСТЕСТВЕН КАМЪК .✦ ݁˖ ART&LIFE .✦ ݁˖ ИЗРАБОТКА НА ПОСТЕРИ</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div class="products-title-group">
+      <p class="products-eyebrow">Нашите продукти</p>
+      <h2 class="products-title">Гривни <span class="title-amp">&</span> <em>Постери</em></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all',this)">Всички</button>
+      <button class="filter-tab" onclick="filterProducts('bracelet',this)">Гривни</button>
+      <button class="filter-tab" onclick="filterProducts('poster',this)">Постери</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ЗА НАС -->
+<section class="about-section" id="about">
+  <div class="about-bg"></div>
+  <div class="about-intro-strip" aria-hidden="true">
+    <span class="about-intro-line"></span>
+    <span class="about-intro-symbol">✦</span>
+    <span class="about-intro-line"></span>
+  </div>
+  <div class="about-inner">
+    <div class="about-frame">
+      <p class="about-eyebrow">★ Нашата история</p>
+      <h2 class="about-title">За нас</h2>
+      <div class="about-divider">
+        <span class="about-line"></span>
+        <span class="about-dot">✦</span>
+        <span class="about-line"></span>
+      </div>
+      <div class="about-content">
+        <p class="about-lead">
+          Artandlife започна като начин да изразя идеи, цветове и емоции чрез изкуство. Това е място, където творчеството се превръща в нещо осезаемо – постери, които вдъхновяват пространството около нас, и гривни, които носят индивидуалност.
+        </p>
+        <p class="about-text">
+          Всяко изделие е създадено с внимание и вдъхновение от ежедневието, природата и моментите, които често подминаваме.
+        </p>
+        <p class="about-text">
+          За мен изкуството не е просто декорация – то е начин да добавим личност, настроение и смисъл към живота си.
+        </p>
+      </div>
+      <div class="about-visual">
+        <span class="about-symbol">✦</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-intro-strip about-outro-strip" aria-hidden="true">
+    <span class="about-intro-line"></span>
+    <span class="about-intro-symbol">✦</span>
+    <span class="about-intro-line"></span>
+  </div>
+</section>
+
+<!-- SPLIT PROMO (Колекции) -->
+<div class="split-promo" id="collections">
+  <div class="split-left">
+    <p class="split-tag">Колекция Гривни</p>
+    <h2 class="split-title">Гривни, които<br><em>разказват</em> истории</h2>
+    <p class="split-desc">
+      Всяка гривна е изплетена с ръце от избрани материали —
+      естествени кристали, злато и сребро.
+      Носи нещо специално всеки ден.
+    </p>
+    <a href="#products" class="btn-white" onclick="filterAndScroll('bracelet')">Виж гривните</a>
+  </div>
+  <div class="split-right">
+    <p class="split-tag">Колекция Постери</p>
+    <h2 class="split-title">Постери, които<br><em>вдъхновяват</em></h2>
+    <p class="split-desc">
+      Авторски постери, рисувани с любов.
+      Превърни стената си в галерия —
+      всеки постер е на висококачествена хартия с ярки цветове.
+    </p>
+    <a href="#products" class="btn-white btn-white-mag" onclick="filterAndScroll('poster')">Виж постерите</a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="test-header">
+    <p class="test-eyebrow">Отзиви от клиенти</p>
+    <h2 class="test-title">Какво казват нашите клиенти</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote-mark">"</div>
+      <p class="test-text">Гривната е просто невероятна! Качеството е на много високо ниво, а опаковката беше красива. Определено ще поръчам пак.</p>
+      <div class="test-divider"></div>
+      <p class="test-author">Мария К.</p>
+      <p class="test-location">София</p>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote-mark">"</div>
+      <p class="test-text">Купих постер за спалнята — точно каквото търсех. Цветовете са живи, хартията е качествена. Препоръчвам горещо на всички!</p>
+      <div class="test-divider"></div>
+      <p class="test-author">Ивана П.</p>
+      <p class="test-location">Пловдив</p>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote-mark">"</div>
+      <p class="test-text">Поръчах гривни като подаръци — всички бяха абсолютно възхитени. Ще стана редовен клиент, обещавам!</p>
+      <div class="test-divider"></div>
+      <p class="test-author">Теодора М.</p>
+      <p class="test-location">Варна</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM ORDER -->
+<section class="custom-order" id="custom">
+  <div class="custom-inner">
+    <p class="custom-eyebrow">★ По твоя избор</p>
+    <h2 class="custom-title">Поръчай нещо <em>уникално</em> за теб</h2>
+    <p class="custom-desc">
+      Искаш гривна или постер по твоя дизайн? Изпрати запитване и ще се свържа с теб за детайлите. 
+      Цената е индивидуална — зависи от сложността, материалите и размера.
+    </p>
+    <form class="custom-form" onsubmit="submitCustomOrder(event)">
+      <div class="custom-row">
+        <input type="text" name="name" placeholder="Твоето име" required>
+        <input type="email" name="email" placeholder="Имейл" required>
+        <input type="tel" name="phone" placeholder="Телефон" inputmode="tel">
+      </div>
+      <select name="type" class="custom-select">
+        <option value="">Какво желаеш?</option>
+        <option value="bracelet">Гривна по поръчка</option>
+        <option value="poster">Постер по поръчка</option>
+        <option value="other">Друго</option>
+      </select>
+      <textarea name="message" placeholder="Опиши какво имаш предвид — цветове, стил, размер, референции..." rows="4" required></textarea>
+      <button type="submit" class="custom-btn">Изпрати запитване</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">
+        <span class="footer-logo-wrap">
+          <img src="logo/logo.png" alt="AURA" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="footer-logo-fallback">AU<span>RA</span></span>
+        </span>
+      </a>
+      <p class="footer-bio">Ръчно изработени гривни и авторски постери, създадени с любов в България. Уникални неща, родени с внимание и сърце.</p>
+    </div>
+    <div class="footer-info-contact">
+      <div>
+        <p class="footer-heading">Информация</p>
+        <ul class="footer-links">
+          <li><a href="index.html#about">За нас</a></li>
+          <li><a href="delivery.html">Доставка</a></li>
+          <li><a href="delivery.html#vrushtane">Връщане</a></li>
+          <li><a href="policies.html">Политики</a></li>
+          <li><a href="review.html">Остави ревю</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Контакти</p>
+        <ul class="footer-links">
+          <li><a href="mailto:aura@gmail.com">aura@gmail.com</a></li>
+          <li><a href="tel:+359889876543">+359 88 987 6543</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-socials-wrap">
+    <a class="footer-social" href="#" aria-label="Facebook" title="Facebook">
+      <svg class="footer-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a class="footer-social" href="#" aria-label="Instagram" title="Instagram">
+      <svg class="footer-social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ART&LIFE</span>
+    <span>Направено с ♡ в България от <a href="https://digital-focus.agency" target="_blank" rel="noopener noreferrer">Digital Focus</a></span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-left" id="modalLeft">
+      <button class="modal-img-nav modal-img-prev" id="modalImgPrev" type="button" onclick="prevModalImage()" aria-label="Предишна снимка" style="display:none">‹</button>
+      <img class="modal-product-img" id="modalProductImg" src="" alt="" style="display:none">
+      <button class="modal-img-nav modal-img-next" id="modalImgNext" type="button" onclick="nextModalImage()" aria-label="Следваща снимка" style="display:none">›</button>
+      <span class="modal-emoji" id="modalEmoji">💎</span>
+    </div>
+    <div class="modal-right">
+      <p class="modal-cat" id="modalCat">Категория</p>
+      <h3 class="modal-title" id="modalTitle">Продукт</h3>
+      <p class="modal-price" id="modalPrice">0 €</p>
+      <p class="modal-desc" id="modalDesc">Описание</p>
+      <button class="modal-btn" onclick="addFromModal()">Добави в количката</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
